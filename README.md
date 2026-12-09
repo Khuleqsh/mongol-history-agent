@@ -18,7 +18,7 @@
 
 ### Онцлог
 
-- 🔎 **Олон хэлээр хайлт.** Монгол (Кирилл ба Латин), англи, орос, хятад асуулт нэг орон зайд хайгдана (`bge-m3`). Нэрийн хувилбарыг автоматаар өргөжүүлнэ: Тэмүжин ↔ Temüjin ↔ 铁木真.
+- 🔎 **Олон хэлээр хайлт.** Монгол (Кирилл ба Латин), англи, орос, хятад асуулт нэг орон зайд хайгдана (`multilingual-e5-small`, эсвэл `bge-m3`). Нэрийн хувилбарыг автоматаар өргөжүүлнэ: Тэмүжин ↔ Temüjin ↔ 铁木真.
 - 📌 **Ишлэл заавал.** Хариултын өгүүлбэр бүр `[S1]` гэх мэт эх сурвалжид холбогдоно. Олдоогүй ишлэлийг илрүүлнэ.
 - ⚖️ **Эх сурвалжийн зөрүүг зэрэгцүүлнэ.** "А сурвалж ингэж, Б сурвалж ингэж бичсэн" гэж харуулна.
 - 📅 **Цаг хугацааны дараалал.** Хариулт нь товч хариулт, дарааллаар тайлбар, зөрүү, итгэлийн түвшин, дараагийн асуултуудтай. Оноор шүүж хайх боломжтой.
@@ -43,8 +43,8 @@
 1. **Түлхүүр авна.** [aistudio.google.com](https://aistudio.google.com) → **Get API key** → **Create API key**. Карт шаардахгүй.
 2. **[uv](https://docs.astral.sh/uv/getting-started/installation/)** суулгасан байх ёстой (Python-ыг uv өөрөө татна).
 3. Энэ repo-г татаад **`install.bat`** дээр давхар товшино. Notepad нээгдэхэд түлхүүрээ `GEMINI_API_KEY=`-ийн ард тавиад хадгална.
-4. Ширээн дээрх **«Монгол түүх агент»** товчлолоор нээнэ. Хажуугийн **➕ Эх сурвалж нэмэх** хэсгээс `.md`, `.txt`, `.pdf` нэмнэ.
-5. **Устгах:** `uninstall.bat`. Python, сангууд, AI загвар (~2GB), индекс бүгд энэ нэг хавтас дотор байдаг тул бусад зүйлд хүрэхгүй.
+4. Ширээн дээрх **«Mongol History Agent»** товчлолоор нээнэ. Хажуугийн **➕ Эх сурвалж нэмэх** хэсгээс `.md`, `.txt`, `.pdf` нэмнэ.
+5. **Устгах:** `uninstall.bat`. Python, сангууд, AI загвар (~0.5GB), индекс бүгд энэ нэг хавтас дотор байдаг тул бусад зүйлд хүрэхгүй.
 
 Анхдагчаар туршилтын товч он дараалал (`data/raw/chronology_mn.md`) орсон. Жинхэнэ ажилд анхдагч сурвалжаа нэмнэ үү.
 
@@ -80,7 +80,7 @@ mha eval                            # өөрчлөлт бүрийн дараа; 
 | `GEMINI_API_KEY` | (шаардлагатай) | Google AI Studio түлхүүр |
 | `MHA_PROVIDER` | `gemini` | `gemini` эсвэл `anthropic` |
 | `MHA_MODEL` | `gemini-3.5-flash-lite` | Түлхүүрээрээ ашиглаж болох загвар |
-| `MHA_EMBED_MODEL` | `BAAI/bge-m3` | Олон хэлний embedding (өөрийн машинд) |
+| `MHA_EMBED_MODEL` | `intfloat/multilingual-e5-small` | Олон хэлний embedding (өөрийн машинд). RAM 8GB+ бол `BAAI/bge-m3` илүү сайн; солисны дараа `mha ingest` |
 | `MHA_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | `""` бол унтарна (суулгагч анхдагчаар унтраана) |
 | `MHA_PROMPT` | `v2` | `prompts/` доторх prompt-ийн хувилбар |
 
@@ -113,7 +113,7 @@ You provide your own collection of historical sources (chronicles, scholarship, 
 
 ### Features
 
-- 🔎 **Multilingual retrieval.** Mongolian (Cyrillic and Latin script), English, Russian and Chinese queries share one embedding space (`bge-m3`). Name variants are expanded automatically (Тэмүжин ↔ Temüjin ↔ 铁木真).
+- 🔎 **Multilingual retrieval.** Mongolian (Cyrillic and Latin script), English, Russian and Chinese queries share one embedding space (`multilingual-e5-small`, эсвэл `bge-m3`). Name variants are expanded automatically (Тэмүжин ↔ Temüjin ↔ 铁木真).
 - 📌 **Citations required.** Every factual sentence links to a source label like `[S1]`; unresolved citations are flagged.
 - ⚖️ **Conflicting accounts side by side.** "Source A says X; source B says Y."
 - 📅 **Chronological answers.** Short answer, ordered explanation, disagreements, confidence level and follow-up questions. Search can be filtered by year.
@@ -138,8 +138,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 1. **Get a key** at [aistudio.google.com](https://aistudio.google.com) → **Get API key** → **Create API key**.
 2. Have **[uv](https://docs.astral.sh/uv/getting-started/installation/)** installed (it fetches Python itself).
 3. Clone this repo and double-click **`install.bat`**. Paste your key after `GEMINI_API_KEY=` when Notepad opens.
-4. Open the **«Монгол түүх агент»** desktop shortcut. Add sources from **➕ Эх сурвалж нэмэх** in the sidebar.
-5. **Remove:** `uninstall.bat`. Python, packages, the AI model (~2GB) and the index all live inside this one folder.
+4. Open the **«Mongol History Agent»** desktop shortcut. Add sources from **➕ Эх сурвалж нэмэх** in the sidebar.
+5. **Remove:** `uninstall.bat`. Python, packages, the AI model (~0.5GB) and the index all live inside this one folder.
 
 A small test chronology (`data/raw/chronology_mn.md`) ships as a starter source; add real primary sources for serious work.
 
@@ -175,7 +175,7 @@ Add all spellings of a person, place or event as one list in `data/aliases.json`
 | `GEMINI_API_KEY` | (required) | Google AI Studio key |
 | `MHA_PROVIDER` | `gemini` | `gemini` or `anthropic` |
 | `MHA_MODEL` | `gemini-3.5-flash-lite` | Any model your key can use |
-| `MHA_EMBED_MODEL` | `BAAI/bge-m3` | Multilingual embeddings (run locally) |
+| `MHA_EMBED_MODEL` | `intfloat/multilingual-e5-small` | Multilingual embeddings (local). With 8GB+ RAM `BAAI/bge-m3` is better; run `mha ingest` after switching |
 | `MHA_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | `""` disables it (the installer turns it off) |
 | `MHA_PROMPT` | `v2` | Prompt version in `prompts/` |
 

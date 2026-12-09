@@ -1,5 +1,5 @@
 from .aliases import expand_queries, load_aliases
-from .config import ALIASES, EMBED_MODEL, INDEX, RERANK_MODEL
+from .config import ALIASES, EMBED_MODEL, INDEX, QUERY_PREFIX, RERANK_MODEL
 from .fusion import cap_per_source, rrf
 from .text import tokenize, years_overlap
 
@@ -49,7 +49,7 @@ class Searcher:
             return []
         queries = expand_queries(queries, self.aliases)
         n = min(30, len(self.ids))
-        qembs = self.model.encode(queries, normalize_embeddings=True).tolist()
+        qembs = self.model.encode([QUERY_PREFIX + q for q in queries], normalize_embeddings=True).tolist()
         rank_lists = []
         for q, qe in zip(queries, qembs):
             rank_lists.append(self.col.query(query_embeddings=[qe], n_results=n)["ids"][0])

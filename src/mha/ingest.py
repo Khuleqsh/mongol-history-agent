@@ -2,7 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .config import EMBED_MODEL, INDEX, RAW, SOURCES
+from .config import DOC_PREFIX, EMBED_MODEL, INDEX, RAW, SOURCES
 from .text import chunk_text, extract_years, split_sections
 
 REQUIRED = ("id", "file", "title", "lang", "license")
@@ -92,7 +92,7 @@ def build_index() -> None:
         if not records:
             continue
         embs = model.encode(
-            [r["embed_text"] for r in records], normalize_embeddings=True, batch_size=16, show_progress_bar=True
+            [DOC_PREFIX + r["embed_text"] for r in records], normalize_embeddings=True, batch_size=16, show_progress_bar=True
         ).tolist()
         col.add(
             ids=[r["id"] for r in records],

@@ -5,7 +5,8 @@ import re
 VERIFY_PROMPT = """You are a strict fact-checker. Below are SOURCE PASSAGES and an ANSWER that cites them with labels like [S1].
 For every factual claim in the ANSWER, check that the cited passage actually supports it.
 Return ONLY JSON: {"unsupported": [{"claim": "...", "reason": "..."}]}. Use an empty list if every claim is supported.
-Be strict: a claim whose date, name or number differs from the passage is unsupported."""
+Be strict: a claim whose date, name or number differs from the passage is unsupported.
+A factual claim with no [S#] citation is also unsupported, even if it is true (it came from outside the archive)."""
 
 REVISE_PROMPT = """Rewrite the ANSWER below. Remove or correct every claim listed under UNSUPPORTED so that everything left is
 supported by the SOURCE PASSAGES. Keep the same language, structure and [S#] citations. Do not add new facts."""

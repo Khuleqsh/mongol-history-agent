@@ -9,7 +9,7 @@
         ▼
    Searcher
      1. alias expansion      Тэмүжин ↔ Temüjin ↔ 铁木真 ... (data/aliases.json)
-     2. vector search        bge-m3 (олон хэл, cross-lingual)
+     2. vector search        multilingual-e5-small | bge-m3 (олон хэл, cross-lingual)
      3. BM25                 Кирилл/Латин үгээр, CJK тэмдэгтээр
      4. RRF fusion
      5. year filter          chunk-д дурдагдсан оноор

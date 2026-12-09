@@ -1,6 +1,6 @@
 ﻿# Бүгдийг устгана: товчлол, энэ хавтас (Python, сангууд, AI загвар, индекс, таны нэмсэн эх сурвалж).
 $dir = $PSScriptRoot
-$lnk = Join-Path ([Environment]::GetFolderPath("Desktop")) "Монгол түүх агент.lnk"
+$lnk = Join-Path ([Environment]::GetFolderPath("Desktop")) "Mongol History Agent.lnk"  # WScript нь кирилл нэртэй .lnk хадгалж чаддаггүй
 Write-Host "Устгагдах: $dir"
 Write-Host "АНХААР: data\raw доторх таны нэмсэн эх сурвалж, .env дахь түлхүүр мөн устна."
 if ((Read-Host "Үргэлжлүүлэх үү? (y/n)") -ne "y") { exit }

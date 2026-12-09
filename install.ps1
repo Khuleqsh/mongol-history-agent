@@ -1,4 +1,4 @@
-﻿# Суулгагч. Бүх зүйл (Python, сангууд, ~2GB AI загвар) ЭНЭ хавтас дотор суна.
+﻿# Суулгагч. Бүх зүйл (Python, сангууд, ~0.5GB AI загвар) ЭНЭ хавтас дотор суна.
 # Устгахдаа uninstall.bat-ийг ажиллуулна (эсвэл энэ хавтсыг устгана).
 param([switch]$NoPrompt)
 Set-Location $PSScriptRoot
@@ -25,14 +25,14 @@ if ((Get-Content .env -Raw -Encoding UTF8) -match "your-key-here" -and -not $NoP
     Start-Process notepad .env -Wait
 }
 
-Write-Host "3/4 Индекс бүтээж байна (эхний удаа ~2GB загвар татна)..."
+Write-Host "3/4 Индекс бүтээж байна (эхний удаа ~0.5GB загвар татна)..."
 .\.venv\Scripts\mha.exe ingest; if ($LASTEXITCODE) { exit 1 }
 
 Write-Host "4/4 Ширээний товчлол үүсгэж байна..."
-$lnk = Join-Path ([Environment]::GetFolderPath("Desktop")) "Монгол түүх агент.lnk"
+$lnk = Join-Path ([Environment]::GetFolderPath("Desktop")) "Mongol History Agent.lnk"  # WScript нь кирилл нэртэй .lnk хадгалж чаддаггүй
 $s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
 $s.TargetPath = "$PSScriptRoot\start.bat"
 $s.WorkingDirectory = $PSScriptRoot
 $s.Save()
 
-Write-Host "`nБэлэн! Ширээн дээрх 'Монгол түүх агент' товчлолоор нээнэ."
+Write-Host "`nБэлэн! Ширээн дээрх 'Mongol History Agent' товчлолоор нээнэ."
