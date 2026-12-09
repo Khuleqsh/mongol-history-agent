@@ -32,8 +32,8 @@ TOOLS = [
             "properties": {
                 "queries": {"type": "array", "items": {"type": "string"}, "minItems": 1},
                 "top_k": {"type": "integer", "default": 6},
-                "year_from": {"type": "integer", "description": "Only passages mentioning a year >= this"},
-                "year_to": {"type": "integer", "description": "Only passages mentioning a year <= this"},
+                "year_from": {"type": "integer", "description": "Only passages mentioning a year >= this. BCE years are negative (209 BC = -209)."},
+                "year_to": {"type": "integer", "description": "Only passages mentioning a year <= this. BCE years are negative."},
             },
             "required": ["queries"],
         },

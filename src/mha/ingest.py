@@ -35,7 +35,7 @@ def load_text(path: Path) -> str:
         from pypdf import PdfReader
 
         return "\n\n".join((p.extract_text() or "") for p in PdfReader(str(path)).pages)
-    return path.read_text(encoding="utf-8")
+    return path.read_text(encoding="utf-8-sig")  # Windows Notepad-ийн BOM-ийг хасна
 
 
 def build_records(source: dict, text: str) -> list[dict]:

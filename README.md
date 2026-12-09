@@ -5,7 +5,6 @@
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
-![Tests](https://img.shields.io/badge/tests-52%20passing-brightgreen)
 
 [🇲🇳 Монгол](#-монгол) · [🇬🇧 English](#-english)
 
@@ -39,15 +38,15 @@
 
 Дэлгэрэнгүйг [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)-аас үзнэ үү.
 
-### Хурдан эхлэх (компьютергүй, зөвхөн GitHub-аар)
+### Windows дээр суулгах (нэг товшилтоор, устгахад амар)
 
 1. **Түлхүүр авна.** [aistudio.google.com](https://aistudio.google.com) → **Get API key** → **Create API key**. Карт шаардахгүй.
-2. **Түлхүүрээ хадгална.** GitHub → Settings → **Codespaces** → **New secret**. Нэр: `GEMINI_API_KEY`. Утга: түлхүүр. Repository access дээр энэ repo-г сонгоно.
-3. **Codespace нээнэ.** Repo дээр **Code → Codespaces → Create codespace on main**. Эхний удаа хэдэн минут суулгана, дараа нь вэб апп автоматаар нээгдэнэ.
-4. **Эх сурвалж нэмнэ.** Апп-ын хажуугийн самбарын **➕ Эх сурвалж нэмэх** хэсгээр `.md`, `.txt`, `.pdf` файл оруулаад гарчиг, хэл, лиценз сонгоно.
-5. **Асууна.** Жишээ нь: `Чингис хаан хэзээ хаан өргөмжлөгдсөн бэ?`, `When did Genghis Khan die?`, `chinggis khaan khezee khaan bolson be?`
+2. **[uv](https://docs.astral.sh/uv/getting-started/installation/)** суулгасан байх ёстой (Python-ыг uv өөрөө татна).
+3. Энэ repo-г татаад **`install.bat`** дээр давхар товшино. Notepad нээгдэхэд түлхүүрээ `GEMINI_API_KEY=`-ийн ард тавиад хадгална.
+4. Ширээн дээрх **«Монгол түүх агент»** товчлолоор нээнэ. Хажуугийн **➕ Эх сурвалж нэмэх** хэсгээс `.md`, `.txt`, `.pdf` нэмнэ.
+5. **Устгах:** `uninstall.bat`. Python, сангууд, AI загвар (~2GB), индекс бүгд энэ нэг хавтас дотор байдаг тул бусад зүйлд хүрэхгүй.
 
-Апп нээгдэхгүй бол **Ports** таб → `8501` → **Open in Browser**. Эсвэл терминалд: `streamlit run app/streamlit_app.py`.
+Анхдагчаар туршилтын товч он дараалал (`data/raw/chronology_mn.md`) орсон. Жинхэнэ ажилд анхдагч сурвалжаа нэмнэ үү.
 
 ### Терминалаар
 
@@ -82,10 +81,8 @@ mha eval                            # өөрчлөлт бүрийн дараа; 
 | `MHA_PROVIDER` | `gemini` | `gemini` эсвэл `anthropic` |
 | `MHA_MODEL` | `gemini-3.5-flash-lite` | Түлхүүрээрээ ашиглаж болох загвар |
 | `MHA_EMBED_MODEL` | `BAAI/bge-m3` | Олон хэлний embedding (өөрийн машинд) |
-| `MHA_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | `""` бол унтарна (Codespace-д анхдагчаар унтраасан) |
+| `MHA_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | `""` бол унтарна (суулгагч анхдагчаар унтраана) |
 | `MHA_PROMPT` | `v2` | `prompts/` доторх prompt-ийн хувилбар |
-| `APP_PASSWORD` | (байхгүй) | Тохируулбал вэб апп нууц үг асууна |
-| `MHA_MAX_QUESTIONS` | `40` | Нэг сессийн асуултын дээд хязгаар |
 
 ### Анхаарах зүйл
 
@@ -101,7 +98,7 @@ mha eval                            # өөрчлөлт бүрийн дараа; 
 
 ```bash
 pip install -e ".[dev,ui]"
-pytest -q        # 52 тест; хүнд загвар хэрэггүй, хуурамч embedder болон AppTest ашиглана
+pytest -q        # хүнд загвар хэрэггүй, хуурамч embedder ашиглана
 ```
 
 Зорилтот чиглэлүүд: entity граф, timeline ба газрын зургийн дүрслэл, Монгол бичгийн OCR, LLM шүүгчтэй eval, Латин-Кирилл тусгай хөрвүүлэгч. Санал, алдааны мэдээллийг Issues-ээр хүлээн авна.
@@ -136,15 +133,15 @@ Question ─► Agent (LLM + tool use) ─► Search ─► Cited answer ─► 
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
-### Quick start (no computer needed, GitHub only)
+### Install on Windows (one click, easy to remove)
 
-1. **Get a key** at [aistudio.google.com](https://aistudio.google.com) → **Get API key** → **Create API key**. No credit card required.
-2. **Store it as a secret.** GitHub → Settings → **Codespaces** → **New secret**. Name: `GEMINI_API_KEY`. Value: your key. Grant access to this repository.
-3. **Open a Codespace.** On the repo page: **Code → Codespaces → Create codespace on main**. The first start takes a few minutes, then the web app opens automatically.
-4. **Add sources.** In the sidebar, open **➕ Add source** (shown in Mongolian as **Эх сурвалж нэмэх**), upload a `.md`, `.txt` or `.pdf` file, and choose a title, language and license.
-5. **Ask.** For example: `When did Genghis Khan die?` or `Чингис хаан хэзээ хаан өргөмжлөгдсөн бэ?`
+1. **Get a key** at [aistudio.google.com](https://aistudio.google.com) → **Get API key** → **Create API key**.
+2. Have **[uv](https://docs.astral.sh/uv/getting-started/installation/)** installed (it fetches Python itself).
+3. Clone this repo and double-click **`install.bat`**. Paste your key after `GEMINI_API_KEY=` when Notepad opens.
+4. Open the **«Монгол түүх агент»** desktop shortcut. Add sources from **➕ Эх сурвалж нэмэх** in the sidebar.
+5. **Remove:** `uninstall.bat`. Python, packages, the AI model (~2GB) and the index all live inside this one folder.
 
-If the app doesn't open, use the **Ports** tab → `8501` → **Open in Browser**, or run `streamlit run app/streamlit_app.py` in the terminal.
+A small test chronology (`data/raw/chronology_mn.md`) ships as a starter source; add real primary sources for serious work.
 
 ### Command line
 
@@ -179,10 +176,8 @@ Add all spellings of a person, place or event as one list in `data/aliases.json`
 | `MHA_PROVIDER` | `gemini` | `gemini` or `anthropic` |
 | `MHA_MODEL` | `gemini-3.5-flash-lite` | Any model your key can use |
 | `MHA_EMBED_MODEL` | `BAAI/bge-m3` | Multilingual embeddings (run locally) |
-| `MHA_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | `""` disables it (off by default in Codespaces) |
+| `MHA_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | `""` disables it (the installer turns it off) |
 | `MHA_PROMPT` | `v2` | Prompt version in `prompts/` |
-| `APP_PASSWORD` | (unset) | If set, the web app asks for a password |
-| `MHA_MAX_QUESTIONS` | `40` | Per-session question cap |
 
 ### Good to know
 
@@ -198,7 +193,7 @@ Add all spellings of a person, place or event as one list in `data/aliases.json`
 
 ```bash
 pip install -e ".[dev,ui]"
-pytest -q        # 52 tests; no heavy models needed (fake embedder + Streamlit AppTest)
+pytest -q        # no heavy models needed (fake embedder)
 ```
 
 Roadmap: entity graph, timeline and map views, Mongolian-script OCR, LLM-judged eval, a dedicated Latin→Cyrillic converter. Issues and ideas are welcome.

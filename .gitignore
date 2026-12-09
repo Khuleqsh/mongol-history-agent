@@ -7,3 +7,5 @@ data/*.jsonl
 data/raw/personal/
 eval/candidates.jsonl
 eval/history.jsonl
+.cache/
+graphify-out/

@@ -29,13 +29,6 @@ def main(argv=None) -> None:
 
 
 def _main(argv=None) -> None:
-    try:
-        from dotenv import load_dotenv
-
-        load_dotenv()
-    except ImportError:
-        pass
-
     p = argparse.ArgumentParser(prog="mha", description="Монголын түүхийн судлаач агент")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check-sources", help="sources.json-ийг шалгах")

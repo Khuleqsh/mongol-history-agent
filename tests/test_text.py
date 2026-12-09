@@ -22,6 +22,9 @@ def test_extract_years():
     assert extract_years("1206 онд хаан өргөмжлөгдөв. 1227 оны намар. 2024-д.") == [1206, 1227, 2024]
     assert extract_years("Тэр 209 онд болсон") == [209]
     assert extract_years("Тэнд 12345 хүн байв") == []
+    assert extract_years("НТӨ 209 онд Модун шаньюй болов. 1206 онд") == [-209, 1206]
+    assert extract_years("Modu became chanyu in 209 BC.") == [-209]
+    assert years_overlap(extract_years("НТӨ 209 онд"), -300, -100)
 
 
 def test_years_overlap():
