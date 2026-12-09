@@ -20,6 +20,7 @@
 
 - 🔎 **Олон хэлээр хайлт.** Монгол (Кирилл ба Латин), англи, орос, хятад асуулт нэг орон зайд хайгдана (`multilingual-e5-small`, эсвэл `bge-m3`). Нэрийн хувилбарыг автоматаар өргөжүүлнэ: Тэмүжин ↔ Temüjin ↔ 铁木真.
 - 📌 **Ишлэл заавал.** Хариултын өгүүлбэр бүр `[S1]` гэх мэт эх сурвалжид холбогдоно. Олдоогүй ишлэлийг илрүүлнэ.
+- 🌐 **Википедиа хайлт.** Архивт хариулт байхгүй бол Монгол, англи, орос, хятад Википедиагаас шууд хайж, холбоостой нь иш татна (хоёрдогч эх сурвалж гэж тэмдэглэнэ).
 - ⚖️ **Эх сурвалжийн зөрүүг зэрэгцүүлнэ.** "А сурвалж ингэж, Б сурвалж ингэж бичсэн" гэж харуулна.
 - 📅 **Цаг хугацааны дараалал.** Хариулт нь товч хариулт, дарааллаар тайлбар, зөрүү, итгэлийн түвшин, дараагийн асуултуудтай. Оноор шүүж хайх боломжтой.
 - 🎓 **Тайлбарын түвшин.** Товч, энгийн, сурагчид зориулсан, судлаачид зориулсан.
@@ -115,6 +116,7 @@ You provide your own collection of historical sources (chronicles, scholarship, 
 
 - 🔎 **Multilingual retrieval.** Mongolian (Cyrillic and Latin script), English, Russian and Chinese queries share one embedding space (`multilingual-e5-small`, эсвэл `bge-m3`). Name variants are expanded automatically (Тэмүжин ↔ Temüjin ↔ 铁木真).
 - 📌 **Citations required.** Every factual sentence links to a source label like `[S1]`; unresolved citations are flagged.
+- 🌐 **Wikipedia fallback.** When the archive lacks an answer, it searches Mongolian, English, Russian and Chinese Wikipedia live and cites the article URL (flagged as a secondary source).
 - ⚖️ **Conflicting accounts side by side.** "Source A says X; source B says Y."
 - 📅 **Chronological answers.** Short answer, ordered explanation, disagreements, confidence level and follow-up questions. Search can be filtered by year.
 - 🎓 **Explanation levels.** Brief, standard, student, researcher.
