@@ -64,5 +64,7 @@ class Searcher:
         if self.reranker and cands:
             rs = self.reranker.predict([(queries[0], self.docs[self.pos[c]]) for c in cands])
             cands = [c for c, _ in sorted(zip(cands, rs), key=lambda x: -float(x[1]))]
-        cands = cap_per_source(cands, lambda c: self.metas[self.pos[c]]["source_id"], max_per_source)[:top_k]
+        capped = cap_per_source(cands, lambda c: self.metas[self.pos[c]]["source_id"], max_per_source)
+        # Тэнцвэржүүлсэн жагсаалтын ард хасагдсаныг нөхнө: эс бөгөөд ганц эх сурвалжтай архивт хариулт хаягддаг
+        cands = (capped + [c for c in cands if c not in capped])[:top_k]
         return [{"id": c, "text": self.docs[self.pos[c]], **self.metas[self.pos[c]]} for c in cands]

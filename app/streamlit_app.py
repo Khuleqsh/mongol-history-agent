@@ -84,7 +84,8 @@ for i, m in enumerate(st.session_state.chat):
             with st.expander("Эх сурвалж"):
                 for label, s in m["sources"].items():
                     sec = f', {s["section"]}' if s.get("section") else ""
-                    st.write(f'**[{label}]** {s["title"]} — {s["author"]} {s["year"]} ({s["lang"]}){sec}')
+                    link = f' — [нээх]({s["url"]})' if s.get("url") else ""
+                    st.write(f'**[{label}]** {s["title"]} — {s["author"]} {s["year"]} ({s["lang"]}){sec}{link}')
                 if m.get("invalid"):
                     st.warning("Олдоогүй ишлэл: " + ", ".join(m["invalid"]))
             c1, c2, _ = st.columns([1, 1, 8])

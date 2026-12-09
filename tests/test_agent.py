@@ -103,3 +103,20 @@ def test_max_turns_fallback_and_empty_answer(tmp_path, monkeypatch):
     assert "дуусгаж чадсангүй" in a.ask("?", max_turns=3)["answer"]
     b, _ = make([Step("")], tmp_path, monkeypatch)
     assert "хариулт өгсөнгүй" in b.ask("?")["answer"]
+
+
+def test_wikipedia_tool_cited_with_url_and_offline_safe(tmp_path, monkeypatch):
+    hit = {"id": "wiki:en:u:0", "text": "Urga was taken in 1921.", "title": "Wikipedia: Urga", "author": "Wikipedia",
+           "year": "", "lang": "en", "kind": "wikipedia", "section": "History", "chunk": 0, "url": "https://en.wikipedia.org/wiki/Urga"}
+    monkeypatch.setattr(agent_mod, "search_wikipedia", lambda q, lang="en": [hit])
+    a, _ = make([call("search_wikipedia", {"query": "Urga 1921"}), Step("1921 онд [S1].")], tmp_path, monkeypatch)
+    r = a.ask("Урга?")
+    assert r["searched"] and r["sources"]["S1"]["url"] == hit["url"] and r["invalid_citations"] == []
+
+    def offline(q, lang="en"):
+        raise OSError("no network")
+
+    monkeypatch.setattr(agent_mod, "search_wikipedia", offline)
+    a, _ = make([call("search_wikipedia", {"query": "x"}), Step("Олдсонгүй.")], tmp_path, monkeypatch)
+    assert a.ask("?")["answer"] == "Олдсонгүй."
+    assert a.llm.convs[0]["results"][0][0][1].startswith("Wikipedia unavailable")

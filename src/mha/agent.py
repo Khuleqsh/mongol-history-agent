@@ -6,6 +6,7 @@ from .config import GAPS, PROMPT, PROMPTS
 from .llm import make_llm
 from .search import Searcher
 from .verify import revise_answer, verify_answer
+from .web import LANGS, search_wikipedia
 
 LEVELS = {
     "standard": "",
@@ -39,6 +40,21 @@ TOOLS = [
         },
     },
     {
+        "name": "search_wikipedia",
+        "description": (
+            "Live Wikipedia search. Use it when search_history finds nothing relevant or too little. "
+            "Wikipedia is a secondary source; prefer archive passages when both exist."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string"},
+                "lang": {"type": "string", "enum": list(LANGS), "description": "Wikipedia edition; en is the most complete"},
+            },
+            "required": ["query"],
+        },
+    },
+    {
         "name": "report_gap",
         "description": "Log that the archive lacks sources for this topic.",
         "input_schema": {
@@ -69,7 +85,7 @@ class Agent:
         level: str = "standard",
         history: list[dict] | None = None,
         verify: bool = False,
-        max_turns: int = 6,
+        max_turns: int = 8,  # архив + gap + Википедиагийн хэдэн хайлт багтана
     ) -> dict:
         system = self.system_base + LEVELS.get(level, "")
         conv = self.llm.start(system, history or [], question)
@@ -119,21 +135,27 @@ class Agent:
                 }
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             return "Gap logged."
-        if name != "search_history":
+        if name == "search_wikipedia":
+            try:
+                hits = search_wikipedia(args["query"], args.get("lang", "en"))
+            except Exception as e:  # noqa: BLE001 - сүлжээгүй үед агент архивын хариултаараа үргэлжилнэ
+                return f"Wikipedia unavailable: {e}"
+        elif name == "search_history":
+            hits = self.searcher.search(
+                args["queries"],
+                top_k=args.get("top_k", 6),
+                year_from=args.get("year_from"),
+                year_to=args.get("year_to"),
+            )
+        else:
             return f"Unknown tool: {name}"
         state["searched"] = True
-        hits = self.searcher.search(
-            args["queries"],
-            top_k=args.get("top_k", 6),
-            year_from=args.get("year_from"),
-            year_to=args.get("year_to"),
-        )
         if not hits:
             return "No results."
         lines = []
         for h in hits:
             label = labels.setdefault(h["id"], f"S{len(labels) + 1}")
-            cited[label] = {k: h.get(k, "") for k in ("title", "author", "year", "lang", "kind", "section", "chunk")}
+            cited[label] = {k: h.get(k, "") for k in ("title", "author", "year", "lang", "kind", "section", "chunk", "url")}
             passages[label] = h["text"]
             where = f', {h["section"]}' if h.get("section") else ""
             head = f'[{label}] {h["title"]} — {h["author"]} {h["year"]} ({h["lang"]}, {h.get("kind", "")}){where}, chunk {h["chunk"]}'

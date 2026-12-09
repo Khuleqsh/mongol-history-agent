@@ -12,6 +12,8 @@ def _print_answer(r: dict) -> None:
         for label, s in r["sources"].items():
             sec = f', {s["section"]}' if s.get("section") else ""
             print(f'[{label}] {s["title"]} — {s["author"]} {s["year"]} ({s["lang"]}){sec}, chunk {s["chunk"]}')
+            if s.get("url"):
+                print(f'     {s["url"]}')
     if r["invalid_citations"]:
         print("\n⚠ Олдоогүй ишлэл:", ", ".join(r["invalid_citations"]))
     if r["unsupported_removed"]:

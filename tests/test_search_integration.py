@@ -80,7 +80,8 @@ def test_cap_per_source_limits_domination():
     s = build()
     hits = s.search(["Чингис Тэмүжин хаан онд"], top_k=6, max_per_source=1)
     sources = [h["source_id"] for h in hits]
-    assert len(sources) == len(set(sources))
+    assert len(set(sources[:3])) == 3  # эх сурвалж бүр эхэнд нэг нэгээр орно
+    assert len(hits) == 6  # хасагдсан хэсгүүд ард нь нөхөгдөнө (ганц эх сурвалжтай архивт хариулт хаягдахгүй)
 
 
 def test_reranker_reorders():
