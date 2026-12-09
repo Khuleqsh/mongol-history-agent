@@ -4,6 +4,7 @@ import re
 _WORD = re.compile(r"\w+", re.UNICODE)
 _YEAR4 = re.compile(r"(?<!\d)(1\d{3}|20\d{2})(?!\d)")
 _YEAR3 = re.compile(r"(?<!\d)(\d{3})\s?(?:оны|онд|оноос|он|AD|CE)(?!\w)")
+_BCE = re.compile(r"(?:НТӨ|МЭӨ|до\s?н\.\s?э\.)\s*(\d{1,4})|(?<!\d)(\d{1,4})\s?(?:BCE|BC|г\.\s?до\s?н\.\s?э\.)(?!\w)", re.IGNORECASE)
 _HEADING = re.compile(r"^#{1,4}\s+(.*)$")
 
 
@@ -16,7 +17,11 @@ def tokenize(text: str) -> list[str]:
 
 
 def extract_years(text: str) -> list[int]:
-    years = {int(y) for y in _YEAR4.findall(text)}
+    """Он илрүүлнэ. НТӨ/МЭӨ/BC онууд сөрөг тоо болно (НТӨ 209 → -209), эс бөгөөс Хүннүгийн он МЭ болж андуурагдана."""
+    bce = [int(a or b) for a, b in _BCE.findall(text)]
+    text = _BCE.sub(" ", text)
+    years = {-y for y in bce}
+    years |= {int(y) for y in _YEAR4.findall(text)}
     years |= {int(y) for y in _YEAR3.findall(text)}
     return sorted(years)
 

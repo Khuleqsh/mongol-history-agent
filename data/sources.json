@@ -1,12 +1,12 @@
 [
   {
-    "id": "example",
-    "file": "example.md",
-    "title": "Жишээ эх сурвалж (өөрийнхөөрөө солино)",
-    "author": "Тодорхойгүй",
-    "year": "",
+    "id": "chronology_mn",
+    "file": "chronology_mn.md",
+    "title": "Монголын түүхийн товч он дараалал (туршилтын лавлах)",
+    "author": "mongol-history-agent",
+    "year": "2026",
     "lang": "mn",
-    "kind": "primary",
+    "kind": "reference",
     "license": "own",
     "url": ""
   }

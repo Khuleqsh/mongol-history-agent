@@ -17,7 +17,10 @@ class Searcher:
         if collection is None:
             import chromadb
 
-            collection = chromadb.PersistentClient(path=str(INDEX)).get_collection("history")
+            try:
+                collection = chromadb.PersistentClient(path=str(INDEX)).get_collection("history")
+            except Exception as e:  # noqa: BLE001 - chromadb-ийн хувилбараас хамаарч алдааны төрөл өөр
+                raise RuntimeError("Индекс алга. Эхлээд эх сурвалжаа нэмээд `mha ingest` ажиллуулна уу.") from e
         self.model, self.col = model, collection
         data = self.col.get(include=["documents", "metadatas"])
         self.ids, self.docs, self.metas = data["ids"], data["documents"], data["metadatas"]
@@ -25,7 +28,8 @@ class Searcher:
         self.years = {
             cid: [int(y) for y in m.get("years", "").split(",") if y] for cid, m in zip(self.ids, self.metas)
         }
-        self.bm25 = BM25Okapi([tokenize(f'{m["title"]} {m.get("section", "")} {d}') for d, m in zip(self.docs, self.metas)])
+        # BM25Okapi хоосон корпус дээр ZeroDivisionError өгдөг
+        self.bm25 = None if not self.ids else BM25Okapi([tokenize(f'{m["title"]} {m.get("section", "")} {d}') for d, m in zip(self.docs, self.metas)])
         self.aliases = load_aliases(ALIASES)
         self.reranker = reranker
         if self.reranker is None and rerank and RERANK_MODEL:

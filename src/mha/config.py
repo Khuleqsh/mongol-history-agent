@@ -2,6 +2,17 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+# .env-ийг бусад тохиргооноос ӨМНӨ уншина: эс бөгөөс MHA_PROVIDER/MHA_MODEL нь .env-ээс авагдахгүй.
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env")
+except ImportError:
+    pass
+# HuggingFace загварууд (~2GB) төслийн хавтас дотор хадгалагдана: хавтсаа устгахад бүгд устна.
+os.environ.setdefault("HF_HOME", str(ROOT / ".cache" / "huggingface"))
+
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 INDEX = DATA / "index"
