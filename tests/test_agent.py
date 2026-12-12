@@ -120,3 +120,18 @@ def test_wikipedia_tool_cited_with_url_and_offline_safe(tmp_path, monkeypatch):
     a, _ = make([call("search_wikipedia", {"query": "x"}), Step("Олдсонгүй.")], tmp_path, monkeypatch)
     assert a.ask("?")["answer"] == "Олдсонгүй."
     assert a.llm.convs[0]["results"][0][0][1].startswith("Wikipedia unavailable")
+
+
+def test_web_tool_offered_only_with_key(tmp_path, monkeypatch):
+    hit = {"id": "web:u", "text": "Urga fell in 1921.", "title": "Web: Urga", "author": "example.edu", "year": "",
+           "lang": "", "kind": "web", "section": "", "chunk": 0, "url": "https://example.edu/urga"}
+    monkeypatch.setattr(agent_mod, "search_web", lambda q, key: [hit])
+    for key, offered in (("", False), ("tvly-k", True)):
+        monkeypatch.setattr(agent_mod, "TAVILY_API_KEY", key)
+        a, _ = make([call("search_web", {"query": "Urga"}), Step("1921 [S1].")], tmp_path, monkeypatch)
+        seen = []
+        step = a.llm.step
+        a.llm.step = lambda conv, tools, **kw: seen.append([t["name"] for t in tools]) or step(conv, tools)
+        r = a.ask("?")
+        assert ("search_web" in seen[0]) is offered
+        assert (r["sources"].get("S1", {}).get("url") == hit["url"]) is offered  # түлхүүргүй бол дуудлага хийгдэхгүй

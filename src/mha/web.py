@@ -42,3 +42,22 @@ def search_wikipedia(query: str, lang: str = "en", top_k: int = 4, pages: int = 
          "lang": lang, "kind": "wikipedia", "chunk": i}
         for i in best
     ]
+
+
+def _post(url: str, body: dict, key: str) -> dict:
+    req = urllib.request.Request(
+        url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"}
+    )
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+
+def search_web(query: str, key: str, max_results: int = 5, post=_post) -> list[dict]:
+    """Tavily-аар бүх интернэтээс хайна (TAVILY_API_KEY хэрэгтэй). Хуудас бүрийн хамааралтай хэсгийг холбоостой нь буцаана."""
+    data = post("https://api.tavily.com/search", {"query": query, "max_results": max_results, "search_depth": "basic"}, key)
+    return [
+        {"id": f'web:{r["url"]}', "text": r.get("content", ""), "title": f'Web: {r.get("title") or r["url"]}',
+         "author": urllib.parse.urlparse(r["url"]).netloc, "year": "", "lang": "", "kind": "web",
+         "section": "", "chunk": 0, "url": r["url"]}
+        for r in data.get("results", []) if r.get("url") and r.get("content")
+    ]

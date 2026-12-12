@@ -2,11 +2,11 @@ import json
 import re
 from datetime import datetime, timezone
 
-from .config import GAPS, PROMPT, PROMPTS
+from .config import GAPS, PROMPT, PROMPTS, TAVILY_API_KEY
 from .llm import make_llm
 from .search import Searcher
 from .verify import revise_answer, verify_answer
-from .web import LANGS, search_wikipedia
+from .web import LANGS, search_web, search_wikipedia
 
 LEVELS = {
     "standard": "",
@@ -66,6 +66,16 @@ TOOLS = [
 ]
 
 
+WEB_TOOL = {
+    "name": "search_web",
+    "description": (
+        "Search the whole web. Use only after search_history and search_wikipedia found nothing or too little. "
+        "Least reliable source: prefer scholarly, museum, archive and official sites."
+    ),
+    "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]},
+}
+
+
 def load_prompt(name: str) -> str:
     return (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
 
@@ -96,7 +106,7 @@ class Agent:
 
         answer = ""
         for _ in range(max_turns):
-            step = self.llm.step(conv, TOOLS)
+            step = self.llm.step(conv, TOOLS + ([WEB_TOOL] if TAVILY_API_KEY else []))
             if not step.tool_calls:
                 answer = step.text
                 break
@@ -140,6 +150,11 @@ class Agent:
                 hits = search_wikipedia(args["query"], args.get("lang", "en"))
             except Exception as e:  # noqa: BLE001 - сүлжээгүй үед агент архивын хариултаараа үргэлжилнэ
                 return f"Wikipedia unavailable: {e}"
+        elif name == "search_web" and TAVILY_API_KEY:
+            try:
+                hits = search_web(args["query"], TAVILY_API_KEY)
+            except Exception as e:  # noqa: BLE001 - квот/сүлжээ: агент бусад эх сурвалжаараа үргэлжилнэ
+                return f"Web search unavailable: {e}"
         elif name == "search_history":
             hits = self.searcher.search(
                 args["queries"],

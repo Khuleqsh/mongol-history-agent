@@ -39,3 +39,5 @@ QUERY_PREFIX, DOC_PREFIX = ("query: ", "passage: ") if "e5" in EMBED_MODEL.lower
 # Cross-encoder reranker. Хоосон string ("") бол унтраана.
 RERANK_MODEL = os.getenv("MHA_RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
 PROMPT = os.getenv("MHA_PROMPT", "v2")
+# Байвал агент бүх интернэтээс хайна (tavily.com, үнэгүй багц). Байхгүй бол архив + Википедиа.
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")

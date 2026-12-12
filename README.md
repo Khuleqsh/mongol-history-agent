@@ -84,6 +84,7 @@ mha eval                            # өөрчлөлт бүрийн дараа; 
 | `MHA_EMBED_MODEL` | `intfloat/multilingual-e5-small` | Олон хэлний embedding (өөрийн машинд). RAM 8GB+ бол `BAAI/bge-m3` илүү сайн; солисны дараа `mha ingest` |
 | `MHA_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | `""` бол унтарна (суулгагч анхдагчаар унтраана) |
 | `MHA_PROMPT` | `v2` | `prompts/` доторх prompt-ийн хувилбар |
+| `TAVILY_API_KEY` | (байхгүй) | [tavily.com](https://tavily.com) түлхүүр. Тавибал архив, Википедиад байхгүй үед бүх интернэтээс хайна |
 
 ### Анхаарах зүйл
 
@@ -180,6 +181,7 @@ Add all spellings of a person, place or event as one list in `data/aliases.json`
 | `MHA_EMBED_MODEL` | `intfloat/multilingual-e5-small` | Multilingual embeddings (local). With 8GB+ RAM `BAAI/bge-m3` is better; run `mha ingest` after switching |
 | `MHA_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | `""` disables it (the installer turns it off) |
 | `MHA_PROMPT` | `v2` | Prompt version in `prompts/` |
+| `TAVILY_API_KEY` | (unset) | [tavily.com](https://tavily.com) key. If set, searches the whole web when the archive and Wikipedia lack an answer |
 
 ### Good to know
 
